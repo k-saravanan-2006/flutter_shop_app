@@ -21,8 +21,14 @@ class _HomePageState extends State<HomePage> {
    
 
     return Scaffold(
-      body: pages[currentPage],
+      body: IndexedStack(
+        index: currentPage,
+         children: pages
+        ),
       bottomNavigationBar: BottomNavigationBar(
+        iconSize: 30,
+        selectedFontSize: 0,
+        unselectedFontSize: 0,
         onTap: (value) {
           setState(() {
             currentPage = value;
@@ -35,6 +41,7 @@ class _HomePageState extends State<HomePage> {
             label: ''
             ),
           BottomNavigationBarItem(
+
             icon: Icon(Icons.shopping_cart_outlined),
             label: ''
             )  

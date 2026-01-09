@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop_app/cart_provider.dart';
+import 'package:provider/provider.dart';
 
 class ProductDetailPage extends StatefulWidget {
   final Map<String, Object> product;
@@ -10,6 +12,40 @@ class ProductDetailPage extends StatefulWidget {
 
 class _ProductDetailPageState extends State<ProductDetailPage> {
   int selectedSize = 0;
+
+  void onTap() {
+    if (selectedSize != 0) {
+      Provider.of<CartProvider>(context, listen: false).addProduct({
+        'id': widget.product['id'],
+        'title': widget.product['title'],
+        'price': widget.product['price'],
+        'image': widget.product['image'],
+        'company': widget.product['company'],
+        'size': selectedSize,
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Center(
+            child: Text(
+              'Product Added Succcessfully'
+            ),
+          ),
+          backgroundColor:  Color.fromRGBO(10, 0, 0, 0.5),
+        )
+      );
+    }else{
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+        content: Center(
+          child: Text(
+            'Please Select a Size!'
+          ),
+        ),
+        backgroundColor: Color.fromRGBO(10, 0, 0, 0.5),
+       )
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +107,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 Padding(
                   padding: const EdgeInsets.all(20.0),
                   child: ElevatedButton.icon(
-                    onPressed: () {},
+                    onPressed: onTap,
                     icon: const Icon(Icons.shopping_cart, color: Colors.black),
                     label: const Text(
                       'Add To Cart',
