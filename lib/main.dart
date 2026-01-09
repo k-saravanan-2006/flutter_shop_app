@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shop_app/home_page.dart';
+//import 'package:shop_app/home_page.dart';
+// import 'package:shop_app/product_detail_page.dart';
+// import 'package:shop_app/global_variables.dart';
 
 void main() {
   runApp(const MyApp());
@@ -23,7 +26,11 @@ class MyApp extends StatelessWidget {
           bodySmall: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 16
-          )
+          ),
+          titleLarge: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 35,
+                    )
         ),
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color.fromRGBO(254, 206, 1, 1),
@@ -35,9 +42,13 @@ class MyApp extends StatelessWidget {
           fontSize: 16,
         ),
         prefixIconColor: Color.fromRGBO(119,119,119,1),
-      )
       ),
-      home: const HomePage(),
+      appBarTheme: const AppBarTheme(
+      titleTextStyle: TextStyle(fontWeight: FontWeight.bold,
+            fontSize:20,color: Colors.black),
+    ),
+      ),
+      home:HomePage(),
       debugShowCheckedModeBanner: false,
     );
   }
