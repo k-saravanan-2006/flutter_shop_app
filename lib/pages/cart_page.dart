@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop_app/cart_provider.dart';
+import 'package:shop_app/provider/cart_provider.dart';
 import 'package:provider/provider.dart';
 
 class CartPage extends StatelessWidget {
@@ -9,18 +9,10 @@ class CartPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final cart = context.watch<CartProvider>().cart;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Cart'),
-      ),
-      body: ListView.builder(
-        itemCount: cart.length,
-        itemBuilder: (context, index) {
-          final cartItem = cart[index];
-
-          return ListTile(
+    cartShow(Map<String, dynamic> cartItem){
+     return ListTile(
             leading: CircleAvatar(
-              backgroundImage: AssetImage(cartItem['imageUrl'] as String),
+              backgroundImage: AssetImage(cartItem['image'] as String),
               radius: 30,
             ),
             trailing: IconButton(
@@ -75,9 +67,33 @@ class CartPage extends StatelessWidget {
               cartItem['title'].toString(),
               style: Theme.of(context).textTheme.bodySmall,
             ),
-            subtitle: Text('size: ${cartItem['sizes']}'),
+            subtitle: Text('size: ${cartItem['size']}'),
           );
-        }),
+     }
+
+     nonShow(){
+      return const Center(
+        child: Text(
+          'Cart is Empty',
+           style: TextStyle(fontSize: 18),
+         ),
+        );
+     }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Cart'),
+        centerTitle: true,
+      ),
+      body: cart.isEmpty
+          ? nonShow()
+          : ListView.builder(
+              itemCount: cart.length,
+              itemBuilder: (context, index) {
+                final cartItem = cart[index];
+                return cartShow(cartItem);
+              },
+            )
     );
   }
 }

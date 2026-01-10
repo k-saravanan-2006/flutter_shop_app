@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:shop_app/home_page.dart';
-import 'cart_provider.dart';
+import 'package:shop_app/pages/home_page.dart';
+import 'provider/cart_provider.dart';
 //import 'package:shop_app/home_page.dart';
 // import 'package:shop_app/product_detail_page.dart';
 // import 'package:shop_app/global_variables.dart';
