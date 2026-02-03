@@ -60,7 +60,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           ),
           const Spacer(flex: 2),
           Container(
-            height: 250,
+            height: 300,
             decoration: BoxDecoration(
               border:Border.all(color: const Color.fromARGB(255, 200, 219, 237)),
               color: const Color.fromRGBO(245, 247, 249, 1),
@@ -72,6 +72,16 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 Text(
                   '\$${widget.product['price']}',
                   style: Theme.of(context).textTheme.titleLarge,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      '${widget.product['detail']}',
+                      style: TextStyle(fontSize: 14,fontWeight: FontWeight.w400),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Padding(

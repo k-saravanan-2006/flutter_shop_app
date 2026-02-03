@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop_app/pages/cart_page.dart';
+import 'package:shop_app/pages/account_page.dart';
 import 'package:shop_app/widgets/product_list.dart';
 
 class HomePage extends StatefulWidget {
@@ -13,7 +14,7 @@ class _HomePageState extends State<HomePage> {
 
   int currentPage = 0;
 
-  List<Widget> pages = const [ProductList(), CartPage()];
+  List<Widget> pages = const [ProductList(), CartPage(),AccountPage()];
 
 
   @override
@@ -44,7 +45,12 @@ class _HomePageState extends State<HomePage> {
 
             icon: Icon(Icons.shopping_cart_outlined),
             label: ''
-            )  
+            ),
+            BottomNavigationBarItem(
+
+            icon: Icon(Icons.person_outline_outlined),
+            label: ''
+            )   
         ]
         ),    
     );

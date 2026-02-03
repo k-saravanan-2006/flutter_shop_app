@@ -40,7 +40,7 @@ class _ProductListState extends State<ProductList> {
               Padding(
                 padding: const EdgeInsets.all(20.0),
                 child: Text(
-                  'Shoes\nCollection',
+                  'Shoes\nShopping',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
@@ -122,7 +122,7 @@ class _ProductListState extends State<ProductList> {
                           );
                         },
                         child: ProductCard(
-                          title: product['itle'] as String,
+                          title: product['title'] as String,
                           price: product['price'] as double,
                           image: product['imageUrl'] as String,
                           backgroundColor: index.isEven
@@ -136,8 +136,13 @@ class _ProductListState extends State<ProductList> {
                   return ListView.builder(
                     itemCount: products.length,
                     itemBuilder: (context, index) {
+
                       final product = products[index];
-                      return GestureDetector(
+
+
+                      selectedContent() {
+                         return(
+                          GestureDetector(
                         onTap: () {
                           Navigator.of(context).push(
                             MaterialPageRoute(
@@ -155,7 +160,15 @@ class _ProductListState extends State<ProductList> {
                               ? const Color.fromRGBO(216, 240, 253, 1)
                               : const Color.fromRGBO(245, 247, 249, 1),
                         ),
+                          )
                       );
+                    }
+
+                    unSelectedContent(){
+                      return const SizedBox.shrink();
+                    }
+
+                      return  selectedFilter == product['company']|| selectedFilter == 'All' ? selectedContent(): unSelectedContent();
                     },
                   );
                 }

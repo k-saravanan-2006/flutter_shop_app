@@ -6,12 +6,13 @@ class ProductCard extends StatelessWidget {
   final String image;
   final Color backgroundColor;
 
+
   const ProductCard({
     super.key,
     required this.title,
     required this.price,
     required this.image,
-    required this.backgroundColor
+    required this.backgroundColor,
     });
 
   @override
